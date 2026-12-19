@@ -193,13 +193,14 @@
   // A later submission/exam is never evidence of permission to register.
   function preparationNodes(event, now, options) {
     const fields = (event?.admitted_public_participation?.fields || []).filter(f =>
-      f.active_for_decision !== false && f.semantic === 'participation.submission_deadline' && matches(f, options));
+      f.active_for_decision !== false && !['CONFLICTED','SUPERSEDED','INACTIVE','SEMANTIC_QUARANTINE','SEMANTIC_QUARANTINED'].includes(f.review_status) &&
+      f.semantic === 'participation.submission_deadline' && matches(f, options));
     const facts = fields.map(f => ({kind:'submission_deadline', closes:f.value.closes,
       precision:f.value.closes_precision, timezone:f.value.timezone, scope:f.scope, claim_id:f.claim_id}));
     if (!options.track && !options.institution && !options.stage) {
       for (const d of event?.important_dates || []) {
         if (!d.exact || !['submission_deadline','exam_date','final_date','competition_end'].includes(d.kind) ||
-            facts.some(f => f.kind === d.kind)) continue;
+            (d.kind === 'submission_deadline' && fields.length)) continue;
         facts.push({kind:d.kind, closes:d.date + (d.time ? 'T' + d.time : ''), precision:d.precision || (d.time ? 'datetime' : 'date'), timezone:d.timezone, scope:d.scope || {}});
       }
     }
@@ -212,11 +213,30 @@
     const archived = terminal || r.state === 'ended';
     const preparation = terminal ? [] : preparationNodes(event, now, options);
     const preparing = preparation.some(w => ['upcoming','within'].includes(w.state));
+    // A dated submission can block a fresh start without proving a registration close.
+    const submissions = preparation.filter(w => w.window.kind === 'submission_deadline');
+    const submissionEnded = r.state === 'unknown' && !r.windows.length && submissions.length > 0 &&
+      submissions.every(w => w.state === 'ended');
+    const priorClose = r.state === 'unknown' && !r.windows.length && event?.registration_status === 'closed';
+    const legacy = r.state === 'unknown' && !r.windows.length && !options.track && !options.stage &&
+      !options.institution && !event?.temporal_windows?.length && !event?.admitted_public_participation?.registration_windows?.length
+      ? (event?.important_dates || []).filter(d => d.kind === 'registration_deadline') : [];
+    const legacyPassed = legacy.length > 0 && legacy.every(d => d.exact && !d.requires_institution_verification &&
+      !d.scope?.institution_id && evaluateWindow({closes:d.date + (d.time ? 'T'+d.time : ''),
+        precision:d.precision || (d.time ? 'datetime' : 'date'), timezone:d.timezone}, now).state === 'ended');
+    const referenceOnly = submissionEnded || priorClose || legacyPassed || r.state === 'clock_error';
+    const current = !archived && !referenceOnly && event?.layer !== 'lead';
+    const view = (r.state === 'ended' && preparing) ? 'prepare'
+      : archived ? 'archive' : referenceOnly ? 'reference' : !current ? 'lead'
+      : r.registration === 'open' ? 'open' : 'check';
     const reason = archived ? (r.state === 'ended' ? '适用的已公布报名期限均已过' : r.label) : null;
-    const label = r.state === 'ended' && preparing ? r.label + '；已报名者仍有后续节点' : r.label;
-    return {...r, label, archived, archive_reason:reason, preparation,
-      lifecycle:r.state === 'ended' && preparing ? 'preparation-active' : r.state,
-      current_opportunity:!archived && event?.layer !== 'lead'};
+    const label = submissionEnded ? '已知交稿节点已过 · 报名时间待核对'
+      : legacyPassed ? '曾公布的报名节点已过 · 请查最新公告'
+      : priorClose ? '上次记录为关闭 · 请核对新公告'
+      : r.state === 'ended' && preparing ? r.label + '；已报名者仍有后续节点' : r.label;
+    return {...r, label, archived, archive_reason:reason, preparation, view, submission_ended:submissionEnded,
+      lifecycle:referenceOnly ? 'reference-only' : r.state === 'ended' && preparing ? 'preparation-active' : r.state,
+      current_opportunity:current};
   }
 
   // Multiple pages subscribe, but use one visible-page clock and refresh on return.

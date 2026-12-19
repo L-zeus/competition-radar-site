@@ -12,12 +12,12 @@
 <link href="/competition-radar-site/static/v/4d58406d045a103984d30a58b73f9509468f608d289df91f8ec072387618efb6/radar.css" rel="stylesheet"/>
 <link href="/competition-radar-site/static/v/9ab5b47fed83c4d738adfab0a9379853b6aeb3c94124cffaa0e7370bc89cdd4e/discovery.css" rel="stylesheet"/>
 <script defer="" src="/competition-radar-site/static/v/31ae5fa47e237d9d156acf4880d60ad2a248d9b78b665dddc3cb3bb3269589a0/radar.js"></script>
-<script defer="" src="/competition-radar-site/static/v/503c20ee7cb9c040dccbfc9e40471f4c3ef19bfd79ec7c9591779f8a10e318e4/decision-catalog.js"></script>
-<script defer="" src="/competition-radar-site/static/v/be2a691ddcd611925714a1e4b8e326f61bc0b0b44c62ce64fbee7d65e4724813/temporal-state.js"></script><script defer="" src="/competition-radar-site/static/v/c4a88c9e2cc665e0681f463fa47e728126f90e8fe8d36b919c7cc2d408545d79/discovery.js"></script> <link href="/competition-radar-site/static/v/8a8fc013c35c246400cf0615ff40346c3496cee71ac1bbe4aad593b7c9df78f5/decision.css" rel="stylesheet"/>
+<script defer="" src="/competition-radar-site/static/v/0787cd594775faf345b18980f3698c4507b80af8fc925638fee8f51517f76c5d/decision-catalog.js"></script>
+<script defer="" src="/competition-radar-site/static/v/66f43121e5b9581f5f52c408bd07f2bd0b4449c5dded436654dd8eaf40297886/temporal-state.js"></script><script defer="" src="/competition-radar-site/static/v/162dbc29526cfc53013395d794456710d4a5ea4dc1cf0568b9f9de2c6a6482b3/discovery.js"></script> <link href="/competition-radar-site/static/v/8a8fc013c35c246400cf0615ff40346c3496cee71ac1bbe4aad593b7c9df78f5/decision.css" rel="stylesheet"/>
 <script defer="" src="/competition-radar-site/static/v/7629e84df3d0e39fe7867d9b8ae5355e7cf4ec0aca327aaa7acc41295377e29f/eligibility.js"></script>
-<script defer="" src="/competition-radar-site/static/v/ca7ba02fea39204f99a9f9217dea0e45e67b83e2aef6e5387382b1c3b0df6a25/decision-engine.js"></script>
-<script defer="" src="/competition-radar-site/static/v/075e3af915ec088500982e475fece97b0328586ec211547f299ce1a354e35628/decision-source-report.js"></script><script defer="" src="/competition-radar-site/static/v/11774b5ffd1ab5645c7b536e886012b6398e13b07871020611eeeb61aa277941/decision-intelligence.js"></script><script defer="" src="/competition-radar-site/static/v/c72351c5f509f0e34d0e0c36306e238a5e3c924d0a7f0e3a9f7354e2f22daa15/campus-intelligence.js"></script> <script defer="" src="/competition-radar-site/static/v/0a3b31da27dd05d3dd18476ba9a7091199f372f0e0e51203f2bf751998bd73b2/decision-page.js"></script>
-<link href="/competition-radar-site/static/v/4aa000597c490b868af2a5b09c457d559be525b5f789a57a685159a85f689798/public-design.css" rel="stylesheet"/>
+<script defer="" src="/competition-radar-site/static/v/8ab9a0b45571429f278e038be5dca1b7053f569b86ccf93b7509ced515666f0f/decision-engine.js"></script>
+<script defer="" src="/competition-radar-site/static/v/075e3af915ec088500982e475fece97b0328586ec211547f299ce1a354e35628/decision-source-report.js"></script><script defer="" src="/competition-radar-site/static/v/5cb8a4ad4f195c316b47b3a27a53fc55af2a5dbb5e4a154b1c4d0e3c9f9b1ecf/decision-intelligence.js"></script><script defer="" src="/competition-radar-site/static/v/e7c08c0c51abbd66e7e16b13974b51b614177c4a1bf929e62f748ea2f7bf6bcf/campus-intelligence.js"></script> <script defer="" src="/competition-radar-site/static/v/fa90f7e619f12e76460ed8c58a830a1f15c55f18ba77ecbd402d52c91b058d3b/decision-page.js"></script>
+<link href="/competition-radar-site/static/v/2d31a13d2519e562cacdc789c9bebfdf4769c2b8e32e2b63fc90b28b37f91bcc/public-design.css" rel="stylesheet"/>
 <link href="/competition-radar-site/favicon.svg" rel="icon" type="image/svg+xml"/><link href="https://L-zeus.github.io/competition-radar-site/decision/index.html" rel="canonical"/></head>
 <body class="public-site" data-ux-polish="">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -38,7 +38,7 @@
 <div class="page-heading discovery-page-heading">
 <div>
 <h1>为我推荐</h1>
-<p class="page-summary">按技能、目标与时间筛选；选中感兴趣的赛事后可比较或制定计划。</p>
+<p class="page-summary">先选目标，再比较规则与时间。最多可为四场比赛制定计划。</p>
 </div>
 </div>
 <p class="session-note">个人输入仅在本页计算，离开即清除。</p>
@@ -110,6 +110,7 @@
 </section>
 <section aria-labelledby="recommendation-title" class="panel decision-results" hidden="" tabindex="-1">
 <div class="section-heading"><div><h2 id="recommendation-title">为你筛出的候选</h2></div><span class="status-pill" data-recommendation-count="">等待填写</span></div>
+<p class="choice-summary" data-choice-summary="" hidden=""></p>
 <p class="empty-state" data-recommendation-empty="">选择目标或技能后，看看哪些比赛任务与你的准备方向相近。打开详情核对参赛条件和报名步骤。</p>
 <details class="decision-global-details"><summary>资格与推荐分组的完整说明</summary><p class="decision-global-notice" data-decision-global-notice=""><strong>资格与报名分别核对。</strong>尚待核验不代表不符合，也不代表可以报名；只有明确列出的已核实条件会参与正式资格对照。</p><ul data-global-eligibility-reasons=""></ul></details>
 <div class="decision-card-list" data-recommendation-list=""></div>
@@ -131,11 +132,12 @@
 <section aria-labelledby="planning-title" class="panel decision-planning" hidden="" id="planning" tabindex="-1">
 <div class="section-heading"><div><h2 id="planning-title">排出备赛下一步</h2></div><span class="status-pill" data-plan-count="">尚未生成</span></div>
 <div class="decision-plan-controls">
-<label class="decision-field">主攻赛事<select data-primary-event=""><option value="">先从推荐中选一场</option></select></label>
+<label class="decision-field">优先核对<select data-primary-event=""><option value="">先从推荐中选一场</option></select></label>
 <button class="primary-button" data-build-plan="" type="button">生成行动计划</button>
 <button class="quiet-button" data-export-plan="" disabled="" type="button">下载 Markdown</button>
+<button class="quiet-button" data-export-calendar="" hidden="" type="button">导出核对日历</button>
 </div>
-<p class="empty-state" data-plan-empty="">计划按算法赛或项目赛生成不同步骤，并列出已知节点与未知条件。不会估算伪精确工时或创建日历事件。</p>
+<p class="empty-state" data-plan-empty="">选择优先核对的赛事，生成带进度的行动清单。有单一明确的未来报名节点时，可下载日历文件自行导入。</p>
 <div data-plan-output=""></div>
 </section>
 <details class="panel decision-source-panel"><summary>查看资料版本、来源更新与研究线索</summary>
@@ -143,7 +145,7 @@
 <p data-source-summary="">多来源刷新结果会记录在此。新发现仅作为研究线索；来源页面被抓取不等于赛事身份、字段或报名资格已核实。</p>
 <ul class="source-check-list" data-source-checks=""></ul>
 <details class="source-leads"><summary>Research Queue · <span data-source-lead-count="">0</span> 条未核验标题</summary><p>这些条目来自官方入口页面的链接发现。标题和来源链接用于人工复核，不证明届次、任务、日期、身份、资格或报名状态。</p><ul data-source-leads=""></ul></details>
-<details><summary>本页数据版本</summary><p>G6 公开数据：2026年10月14日 03:30:43（UTC）；Discovery 快照：2026-11-10；本次决策目录：2026-11-17。源刷新报告独立标注观察时间。</p><p>决定目录中的 G6 资格只来自现有 G6 规则投影；Discovery 与自动发现线索不会写入 G6。</p></details>
+<details><summary>本页数据版本</summary><p>G6 公开数据：2026年10月14日 03:30:43（UTC）；Discovery 快照：2026-12-20；本次决策目录：2026-12-20。源刷新报告独立标注观察时间。</p><p>决定目录中的 G6 资格只来自现有 G6 规则投影；Discovery 与自动发现线索不会写入 G6。</p></details>
 </details>
 <details class="decision-evidence"><summary>完整公开规则与官方依据</summary>
 <section aria-labelledby="g159-public-evidence-heading" class="content-panel g159-evidence-panel" data-testid="g159-public-evidence">
@@ -153,121 +155,6 @@
 </div>
 <p>逐字段展示正式接纳的公开规则与任务。请按届次、赛道和阶段阅读；个人资格、校内路径和平台当前受理仍分别核对。</p>
 <div class="g159-evidence-list">
-<article class="g159-evidence-card" data-competition-id="cacc-3-2026" data-temporal-id="cacc-3-2026" data-testid="g159-participation-record">
-<div class="home-opportunity-labels"><span>ADMITTED_PUBLIC_ONLY</span><span data-temporal-summary="">时间状态需核对</span></div>
-<p>来源路径状态：VERIFIED_PUBLIC_ROUTE；时间请按设备日期和最新公告核对。</p>
-<h3><a href="/competition-radar-site/discovery/cacc-3-2026/index.html">CCF算法能力大赛 · 第三届CCF算法能力大赛区域赛（2026）</a></h3>
-<p><strong>报名截止（regional）：</strong>2026-11-18 09:00（时区未说明）</p>
-<p><strong>官方公布路径：</strong><a href="https://cacc.ccf.org.cn/" rel="noopener noreferrer" target="_blank">https://cacc.ccf.org.cn/ ↗</a></p>
-<p>打开 CACC 官网查看区域赛报名入口，按公告方式线上报名。</p><p><strong>regional：</strong>2026-11-18 09:00（时区未说明） · <span data-temporal-window-claim="g159-cacc-2026-regional-registration-window">时间状态需核对</span></p><p><strong>regional：</strong>打开 CACC 官网查看区域赛报名入口，按公告方式线上报名。 <a href="https://cacc.ccf.org.cn/" rel="noopener noreferrer" target="_blank">核对官方公布路径 ↗</a></p><p class="unknown-callout">CONFLICTED：存在尚未解决的官方条件冲突；只影响对应赛道与阶段。个人资格仍 UNKNOWN，争议条件不进入行动要求。</p> <dl class="detail-facts g159-status-facts">
-<div><dt>正式资格</dt><dd>UNKNOWN</dd></div>
-<div><dt>平台受理</dt><dd>NOT_VERIFIED</dd></div>
-<div><dt>本校具体参与渠道</dt><dd>UNKNOWN</dd></div>
-</dl>
-<div class="g1511-semantic-facts" data-testid="g1511-semantic-facts">
-<p data-semantic="registration_fee"><strong>报名费用（regional；费用）：</strong>第三届CACC大赛免收报名费。 <span class="unknown-note">费用单独核对，不作为证书、学历或已有成绩条件。</span></p><p data-semantic="region_selection"><strong>赛区选择（regional）：</strong>赛点分布于全国多个城市，具体安排见cacc.ccf.org.cn。选赛区时，学籍所在地或居住地满足该赛区范围即可；两者为可选条件。 <span class="unknown-note">赛区依据与学校参赛范围分别核对。</span></p></div>
-<details class="audit-details">
-<summary>查看字段范围与官方来源</summary>
-<div class="g159-source-claim" data-active-for-decision="true" data-claim-id="g1510-cacc-task">
-<p><strong>实际任务：</strong>选手到本赛区指定赛点参加封闭上机赛，设备由赛点配备。全程8小时，共5题：前4题采用标准输入输出形式，考查算法，建议合计用时约3小时；第5题为工程场景开放优化题，涉及AI、安全、优化等方向，建议约5小时。</p>
-<p>选手到本赛区指定赛点参加封闭上机赛，设备由赛点配备。全程8小时，共5题：前4题采用标准输入输出形式，考查算法，建议合计用时约3小时；第5题为工程场景开放优化题，涉及AI、安全、优化等方向，建议约5小时。 · 作用范围：regional / participation</p>
-<p class="unknown-note">Claim：<code>g1510-cacc-task</code></p>
-<p><a href="https://www.ccf.org.cn/Media_list/cacc/2026-09-28/935857.shtml" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF） · 打开官方来源 ↗</a></p>
-<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
-</div>
-<div class="g159-source-claim" data-active-for-decision="false" data-claim-id="g1510-cacc-final-prerequisite">
-<p><strong>报名阶段前置条件：</strong>总决赛条件：区域赛取得有效成绩，并进入全国前500名；最终参赛名单以官网发布为准。</p>
-<p>总决赛须区域赛全国排名前500且取得有效成绩，以官网名单为准；此条件不外推为区域赛报名门槛。 · 作用范围：national final; not regional entry / final</p>
-<p class="unknown-callout">CONFLICTED：本条来源条件与新的官方材料冲突，已停止用于决策。请核对下列官方来源与冲突记录。</p> <p class="unknown-note">Claim：<code>g1510-cacc-final-prerequisite</code></p>
-<p><a href="https://www.ccf.org.cn/Media_list/cacc/2026-09-28/935857.shtml" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF） · 打开官方来源 ↗</a></p>
-<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
-</div>
-<div class="g159-source-claim" data-active-for-decision="true" data-claim-id="g1511-cacc-region-r1">
-<p><strong>赛区选择：</strong>赛点分布于全国多个城市，具体安排见cacc.ccf.org.cn。选赛区时，学籍所在地或居住地满足该赛区范围即可；两者为可选条件。</p>
-<p>赛点分布于全国多个城市，具体安排见cacc.ccf.org.cn。选赛区时，学籍所在地或居住地满足该赛区范围即可；两者为可选条件。 · 作用范围：regional / participation</p>
-<p class="unknown-note">Claim：<code>g1511-cacc-region-r1</code></p>
-<p><a href="https://cacc.ccf.org.cn/#/tzgg/%E9%80%9A%E7%9F%A5%E5%85%AC%E5%91%8A/111048b61433efeb5619fda5e26ac008" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF） · 打开官方来源 ↗</a></p>
-<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
-</div>
-<div class="g159-source-claim" data-active-for-decision="true" data-claim-id="g1511-cacc-free-registration-r1">
-<p><strong>报名费用：</strong>第三届CACC大赛免收报名费。</p>
-<p>第三届CACC大赛免收报名费。 · 作用范围：regional；费用 / registration</p>
-<p class="unknown-note">Claim：<code>g1511-cacc-free-registration-r1</code></p>
-<p><a href="https://cacc.ccf.org.cn/#/tzgg/%E9%80%9A%E7%9F%A5%E5%85%AC%E5%91%8A/111048b61433efeb5619fda5e26ac008" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF） · 打开官方来源 ↗</a></p>
-<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
-</div>
-<div class="g159-source-claim" data-active-for-decision="true" data-claim-id="g159-cacc-2026-regional-registration-route">
-<p><strong>官方公布路径与步骤：</strong>打开 CACC 官网查看区域赛报名入口，按公告方式线上报名。</p>
-<p>CCF公告公布线上报名方式及大赛官网入口。上海赛点可选情况和个人平台受理仍需另行确认。 · 作用范围：regional / registration</p>
-<p class="unknown-note">Claim：<code>g159-cacc-2026-regional-registration-route</code></p>
-<p><a href="https://www.ccf.org.cn/Media_list/cacc/2026-09-28/935857.shtml" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF） · 打开官方来源 ↗</a></p>
-<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
-</div>
-<div class="g159-source-claim" data-active-for-decision="true" data-claim-id="g159-cacc-2026-regional-registration-window">
-<p><strong>报名截止：</strong>2026-11-18 09:00（时区未说明）</p>
-<p>官方公告给出区域赛报名窗口。来源正文未说明时区，因此保留时区未知。 · 作用范围：regional / registration</p>
-<p class="unknown-note">Claim：<code>g159-cacc-2026-regional-registration-window</code></p>
-<p><a href="https://www.ccf.org.cn/Media_list/cacc/2026-09-28/935857.shtml" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF） · 打开官方来源 ↗</a></p>
-<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
-</div>
-<div class="g159-source-claim" data-active-for-decision="false" data-claim-id="g1510-cacc-region">
-<p><strong>学校范围：</strong>赛点分布于全国多个城市，具体安排见cacc.ccf.org.cn。选赛区时，学籍所在地或居住地满足该赛区范围即可；两者为可选条件。</p>
-<p>赛点分布于全国多个城市，具体安排见cacc.ccf.org.cn。选赛区时，学籍所在地或居住地满足该赛区范围即可；两者为可选条件。 · 作用范围：regional / participation</p>
-<p class="unknown-callout">历史修订：本条已被 g1511-cacc-region-r1 替代，保留历史事实记录供追溯，不用于当前决策。</p> <p class="unknown-note">Claim：<code>g1510-cacc-region</code></p>
-<p><a href="https://www.ccf.org.cn/Media_list/cacc/2026-09-28/935857.shtml" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF） · 打开官方来源 ↗</a></p>
-<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
-</div>
-<div class="g159-source-claim" data-active-for-decision="false" data-claim-id="g1510-cacc-final-source-conflict">
-<p><strong>官方来源冲突：</strong>另一来源给出的总决赛条件：区域赛全国前500名，并且获得区域赛奖励。该记录的冲突状态需一并阅读。</p>
-<p>另一来源给出的总决赛条件：区域赛全国前500名，并且获得区域赛奖励。该记录的冲突状态需一并阅读。 · 作用范围：national final; not regional entry / final</p>
-<p class="unknown-callout">SOURCE_REVIEW：本条仅供审计，不用于当前决策。</p> <p class="unknown-note">Claim：<code>g1510-cacc-final-source-conflict</code></p>
-<p><a href="https://cacc.ccf.org.cn/#/tzgg/%E9%80%9A%E7%9F%A5%E5%85%AC%E5%91%8A/111048b61433efeb5619fda5e26ac008" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF）CACC组委会 · 打开官方来源 ↗</a></p>
-<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
-</div>
-<div class="g159-source-claim" data-active-for-decision="false" data-claim-id="g1510-cacc-registration-full-corroboration">
-<p><strong>完整正文补证：</strong>通过cacc.ccf.org.cn查看并办理线上报名。公布窗口从2026年9月28日开始，到2026年11月18日09:00结束。</p>
-<p>通过cacc.ccf.org.cn查看并办理线上报名。公布窗口从2026年9月28日开始，到2026年11月18日09:00结束。 · 作用范围：regional；报名原文补证 / participation</p>
-<p class="unknown-callout">SOURCE_REVIEW：本条仅供审计，不用于当前决策。</p> <p class="unknown-note">Claim：<code>g1510-cacc-registration-full-corroboration</code></p>
-<p><a href="https://cacc.ccf.org.cn/#/tzgg/%E9%80%9A%E7%9F%A5%E5%85%AC%E5%91%8A/111048b61433efeb5619fda5e26ac008" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF）CACC组委会 · 打开官方来源 ↗</a></p>
-<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
-</div>
-<div class="g159-source-claim" data-active-for-decision="false" data-claim-id="g1510-cacc-eligibility-full-corroboration">
-<p><strong>完整正文补证：</strong>按个人报名，不设国籍限制或选手分组。在读高职、本科、研究生，以及企业工程师、自由职业者都在公布的参赛范围内。</p>
-<p>按个人报名，不设国籍限制或选手分组。在读高职、本科、研究生，以及企业工程师、自由职业者都在公布的参赛范围内。 · 作用范围：regional；资格原文补证 / participation</p>
-<p class="unknown-callout">SOURCE_REVIEW：本条仅供审计，不用于当前决策。</p> <p class="unknown-note">Claim：<code>g1510-cacc-eligibility-full-corroboration</code></p>
-<p><a href="https://cacc.ccf.org.cn/#/tzgg/%E9%80%9A%E7%9F%A5%E5%85%AC%E5%91%8A/111048b61433efeb5619fda5e26ac008" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF）CACC组委会 · 打开官方来源 ↗</a></p>
-<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
-</div>
-<div class="g159-source-claim" data-active-for-decision="true" data-claim-id="g1510-cacc-students">
-<p><strong>官方参赛对象：</strong>按个人报名，不设国籍限制或选手分组。在读高职、本科、研究生，以及企业工程师、自由职业者都在公布的参赛范围内。</p>
-<p>按个人报名，不设国籍限制或选手分组。在读高职、本科、研究生，以及企业工程师、自由职业者都在公布的参赛范围内。 · 作用范围：regional / participation</p>
-<p class="unknown-note">Claim：<code>g1510-cacc-students</code></p>
-<p><a href="https://www.ccf.org.cn/Media_list/cacc/2026-09-28/935857.shtml" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF） · 打开官方来源 ↗</a></p>
-<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
-</div>
-<div class="g159-source-claim" data-active-for-decision="true" data-claim-id="g1510-cacc-languages">
-<p><strong>赛道要求：</strong>编程语言有4种可选：C、C++、Java和Python。</p>
-<p>编程语言有4种可选：C、C++、Java和Python。 · 作用范围：regional / participation</p>
-<p class="unknown-note">Claim：<code>g1510-cacc-languages</code></p>
-<p><a href="https://www.ccf.org.cn/Media_list/cacc/2026-09-28/935857.shtml" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF） · 打开官方来源 ↗</a></p>
-<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
-</div>
-<div class="g159-source-claim" data-active-for-decision="false" data-claim-id="g1510-cacc-free-registration">
-<p><strong>赛道要求：</strong>第三届CACC大赛免收报名费。</p>
-<p>第三届CACC大赛免收报名费。 · 作用范围：regional；费用 / participation</p>
-<p class="unknown-callout">历史修订：本条已被 g1511-cacc-free-registration-r1 替代，保留历史事实记录供追溯，不用于当前决策。</p> <p class="unknown-note">Claim：<code>g1510-cacc-free-registration</code></p>
-<p><a href="https://cacc.ccf.org.cn/#/tzgg/%E9%80%9A%E7%9F%A5%E5%85%AC%E5%91%8A/111048b61433efeb5619fda5e26ac008" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF）CACC组委会 · 打开官方来源 ↗</a></p>
-<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
-</div>
-<div class="g159-source-claim" data-active-for-decision="true" data-claim-id="g1510-cacc-withdrawal-rule">
-<p><strong>赛道要求：</strong>不能到场的选手应在2026年12月1日之前申请退出。没有按时申请且未到场会记为缺赛；组委会将告知其所在单位，并禁止其在随后2年参加CACC相关活动。</p>
-<p>不能到场的选手应在2026年12月1日之前申请退出。没有按时申请且未到场会记为缺赛；组委会将告知其所在单位，并禁止其在随后2年参加CACC相关活动。 · 作用范围：regional；退赛与缺赛 / participation</p>
-<p class="unknown-note">Claim：<code>g1510-cacc-withdrawal-rule</code></p>
-<p><a href="https://cacc.ccf.org.cn/#/tzgg/%E9%80%9A%E7%9F%A5%E5%85%AC%E5%91%8A/111048b61433efeb5619fda5e26ac008" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF）CACC组委会 · 打开官方来源 ↗</a></p>
-<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
-</div>
-</details>
-</article>
 <article class="g159-evidence-card" data-competition-id="qiangwangbei-10-2026" data-temporal-id="qiangwangbei-10-2026" data-testid="g159-participation-record">
 <div class="home-opportunity-labels"><span>ADMITTED_PUBLIC_ONLY</span><span data-temporal-summary="">时间状态需核对</span></div>
 <p>来源路径状态：VERIFIED_PUBLIC_ROUTE；时间请按设备日期和最新公告核对。</p>
@@ -875,6 +762,121 @@
 </div>
 </details>
 </article>
+<article class="g159-evidence-card" data-competition-id="cacc-3-2026" data-temporal-id="cacc-3-2026" data-testid="g159-participation-record">
+<div class="home-opportunity-labels"><span>ADMITTED_PUBLIC_ONLY</span><span data-temporal-summary="">时间状态需核对</span></div>
+<p>来源路径状态：VERIFIED_PUBLIC_ROUTE；时间请按设备日期和最新公告核对。</p>
+<h3><a href="/competition-radar-site/discovery/cacc-3-2026/index.html">CCF算法能力大赛 · 第三届CCF算法能力大赛区域赛（2026）</a></h3>
+<p><strong>报名截止（regional）：</strong>2026-11-18 09:00（时区未说明）</p>
+<p><strong>官方公布路径：</strong><a href="https://cacc.ccf.org.cn/" rel="noopener noreferrer" target="_blank">https://cacc.ccf.org.cn/ ↗</a></p>
+<p>打开 CACC 官网查看区域赛报名入口，按公告方式线上报名。</p><p><strong>regional：</strong>2026-11-18 09:00（时区未说明） · <span data-temporal-window-claim="g159-cacc-2026-regional-registration-window">时间状态需核对</span></p><p><strong>regional：</strong>打开 CACC 官网查看区域赛报名入口，按公告方式线上报名。 <a href="https://cacc.ccf.org.cn/" rel="noopener noreferrer" target="_blank">核对官方公布路径 ↗</a></p><p class="unknown-callout">CONFLICTED：存在尚未解决的官方条件冲突；只影响对应赛道与阶段。个人资格仍 UNKNOWN，争议条件不进入行动要求。</p> <dl class="detail-facts g159-status-facts">
+<div><dt>正式资格</dt><dd>UNKNOWN</dd></div>
+<div><dt>平台受理</dt><dd>NOT_VERIFIED</dd></div>
+<div><dt>本校具体参与渠道</dt><dd>UNKNOWN</dd></div>
+</dl>
+<div class="g1511-semantic-facts" data-testid="g1511-semantic-facts">
+<p data-semantic="registration_fee"><strong>报名费用（regional；费用）：</strong>第三届CACC大赛免收报名费。 <span class="unknown-note">费用单独核对，不作为证书、学历或已有成绩条件。</span></p><p data-semantic="region_selection"><strong>赛区选择（regional）：</strong>赛点分布于全国多个城市，具体安排见cacc.ccf.org.cn。选赛区时，学籍所在地或居住地满足该赛区范围即可；两者为可选条件。 <span class="unknown-note">赛区依据与学校参赛范围分别核对。</span></p></div>
+<details class="audit-details">
+<summary>查看字段范围与官方来源</summary>
+<div class="g159-source-claim" data-active-for-decision="true" data-claim-id="g1510-cacc-task">
+<p><strong>实际任务：</strong>选手到本赛区指定赛点参加封闭上机赛，设备由赛点配备。全程8小时，共5题：前4题采用标准输入输出形式，考查算法，建议合计用时约3小时；第5题为工程场景开放优化题，涉及AI、安全、优化等方向，建议约5小时。</p>
+<p>选手到本赛区指定赛点参加封闭上机赛，设备由赛点配备。全程8小时，共5题：前4题采用标准输入输出形式，考查算法，建议合计用时约3小时；第5题为工程场景开放优化题，涉及AI、安全、优化等方向，建议约5小时。 · 作用范围：regional / participation</p>
+<p class="unknown-note">Claim：<code>g1510-cacc-task</code></p>
+<p><a href="https://www.ccf.org.cn/Media_list/cacc/2026-09-28/935857.shtml" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF） · 打开官方来源 ↗</a></p>
+<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
+</div>
+<div class="g159-source-claim" data-active-for-decision="false" data-claim-id="g1510-cacc-final-prerequisite">
+<p><strong>报名阶段前置条件：</strong>总决赛条件：区域赛取得有效成绩，并进入全国前500名；最终参赛名单以官网发布为准。</p>
+<p>总决赛须区域赛全国排名前500且取得有效成绩，以官网名单为准；此条件不外推为区域赛报名门槛。 · 作用范围：national final; not regional entry / final</p>
+<p class="unknown-callout">CONFLICTED：本条来源条件与新的官方材料冲突，已停止用于决策。请核对下列官方来源与冲突记录。</p> <p class="unknown-note">Claim：<code>g1510-cacc-final-prerequisite</code></p>
+<p><a href="https://www.ccf.org.cn/Media_list/cacc/2026-09-28/935857.shtml" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF） · 打开官方来源 ↗</a></p>
+<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
+</div>
+<div class="g159-source-claim" data-active-for-decision="true" data-claim-id="g1511-cacc-region-r1">
+<p><strong>赛区选择：</strong>赛点分布于全国多个城市，具体安排见cacc.ccf.org.cn。选赛区时，学籍所在地或居住地满足该赛区范围即可；两者为可选条件。</p>
+<p>赛点分布于全国多个城市，具体安排见cacc.ccf.org.cn。选赛区时，学籍所在地或居住地满足该赛区范围即可；两者为可选条件。 · 作用范围：regional / participation</p>
+<p class="unknown-note">Claim：<code>g1511-cacc-region-r1</code></p>
+<p><a href="https://cacc.ccf.org.cn/#/tzgg/%E9%80%9A%E7%9F%A5%E5%85%AC%E5%91%8A/111048b61433efeb5619fda5e26ac008" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF） · 打开官方来源 ↗</a></p>
+<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
+</div>
+<div class="g159-source-claim" data-active-for-decision="true" data-claim-id="g1511-cacc-free-registration-r1">
+<p><strong>报名费用：</strong>第三届CACC大赛免收报名费。</p>
+<p>第三届CACC大赛免收报名费。 · 作用范围：regional；费用 / registration</p>
+<p class="unknown-note">Claim：<code>g1511-cacc-free-registration-r1</code></p>
+<p><a href="https://cacc.ccf.org.cn/#/tzgg/%E9%80%9A%E7%9F%A5%E5%85%AC%E5%91%8A/111048b61433efeb5619fda5e26ac008" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF） · 打开官方来源 ↗</a></p>
+<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
+</div>
+<div class="g159-source-claim" data-active-for-decision="true" data-claim-id="g159-cacc-2026-regional-registration-route">
+<p><strong>官方公布路径与步骤：</strong>打开 CACC 官网查看区域赛报名入口，按公告方式线上报名。</p>
+<p>CCF公告公布线上报名方式及大赛官网入口。上海赛点可选情况和个人平台受理仍需另行确认。 · 作用范围：regional / registration</p>
+<p class="unknown-note">Claim：<code>g159-cacc-2026-regional-registration-route</code></p>
+<p><a href="https://www.ccf.org.cn/Media_list/cacc/2026-09-28/935857.shtml" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF） · 打开官方来源 ↗</a></p>
+<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
+</div>
+<div class="g159-source-claim" data-active-for-decision="true" data-claim-id="g159-cacc-2026-regional-registration-window">
+<p><strong>报名截止：</strong>2026-11-18 09:00（时区未说明）</p>
+<p>官方公告给出区域赛报名窗口。来源正文未说明时区，因此保留时区未知。 · 作用范围：regional / registration</p>
+<p class="unknown-note">Claim：<code>g159-cacc-2026-regional-registration-window</code></p>
+<p><a href="https://www.ccf.org.cn/Media_list/cacc/2026-09-28/935857.shtml" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF） · 打开官方来源 ↗</a></p>
+<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
+</div>
+<div class="g159-source-claim" data-active-for-decision="false" data-claim-id="g1510-cacc-region">
+<p><strong>学校范围：</strong>赛点分布于全国多个城市，具体安排见cacc.ccf.org.cn。选赛区时，学籍所在地或居住地满足该赛区范围即可；两者为可选条件。</p>
+<p>赛点分布于全国多个城市，具体安排见cacc.ccf.org.cn。选赛区时，学籍所在地或居住地满足该赛区范围即可；两者为可选条件。 · 作用范围：regional / participation</p>
+<p class="unknown-callout">历史修订：本条已被 g1511-cacc-region-r1 替代，保留历史事实记录供追溯，不用于当前决策。</p> <p class="unknown-note">Claim：<code>g1510-cacc-region</code></p>
+<p><a href="https://www.ccf.org.cn/Media_list/cacc/2026-09-28/935857.shtml" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF） · 打开官方来源 ↗</a></p>
+<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
+</div>
+<div class="g159-source-claim" data-active-for-decision="false" data-claim-id="g1510-cacc-final-source-conflict">
+<p><strong>官方来源冲突：</strong>另一来源给出的总决赛条件：区域赛全国前500名，并且获得区域赛奖励。该记录的冲突状态需一并阅读。</p>
+<p>另一来源给出的总决赛条件：区域赛全国前500名，并且获得区域赛奖励。该记录的冲突状态需一并阅读。 · 作用范围：national final; not regional entry / final</p>
+<p class="unknown-callout">SOURCE_REVIEW：本条仅供审计，不用于当前决策。</p> <p class="unknown-note">Claim：<code>g1510-cacc-final-source-conflict</code></p>
+<p><a href="https://cacc.ccf.org.cn/#/tzgg/%E9%80%9A%E7%9F%A5%E5%85%AC%E5%91%8A/111048b61433efeb5619fda5e26ac008" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF）CACC组委会 · 打开官方来源 ↗</a></p>
+<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
+</div>
+<div class="g159-source-claim" data-active-for-decision="false" data-claim-id="g1510-cacc-registration-full-corroboration">
+<p><strong>完整正文补证：</strong>通过cacc.ccf.org.cn查看并办理线上报名。公布窗口从2026年9月28日开始，到2026年11月18日09:00结束。</p>
+<p>通过cacc.ccf.org.cn查看并办理线上报名。公布窗口从2026年9月28日开始，到2026年11月18日09:00结束。 · 作用范围：regional；报名原文补证 / participation</p>
+<p class="unknown-callout">SOURCE_REVIEW：本条仅供审计，不用于当前决策。</p> <p class="unknown-note">Claim：<code>g1510-cacc-registration-full-corroboration</code></p>
+<p><a href="https://cacc.ccf.org.cn/#/tzgg/%E9%80%9A%E7%9F%A5%E5%85%AC%E5%91%8A/111048b61433efeb5619fda5e26ac008" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF）CACC组委会 · 打开官方来源 ↗</a></p>
+<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
+</div>
+<div class="g159-source-claim" data-active-for-decision="false" data-claim-id="g1510-cacc-eligibility-full-corroboration">
+<p><strong>完整正文补证：</strong>按个人报名，不设国籍限制或选手分组。在读高职、本科、研究生，以及企业工程师、自由职业者都在公布的参赛范围内。</p>
+<p>按个人报名，不设国籍限制或选手分组。在读高职、本科、研究生，以及企业工程师、自由职业者都在公布的参赛范围内。 · 作用范围：regional；资格原文补证 / participation</p>
+<p class="unknown-callout">SOURCE_REVIEW：本条仅供审计，不用于当前决策。</p> <p class="unknown-note">Claim：<code>g1510-cacc-eligibility-full-corroboration</code></p>
+<p><a href="https://cacc.ccf.org.cn/#/tzgg/%E9%80%9A%E7%9F%A5%E5%85%AC%E5%91%8A/111048b61433efeb5619fda5e26ac008" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF）CACC组委会 · 打开官方来源 ↗</a></p>
+<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
+</div>
+<div class="g159-source-claim" data-active-for-decision="true" data-claim-id="g1510-cacc-students">
+<p><strong>官方参赛对象：</strong>按个人报名，不设国籍限制或选手分组。在读高职、本科、研究生，以及企业工程师、自由职业者都在公布的参赛范围内。</p>
+<p>按个人报名，不设国籍限制或选手分组。在读高职、本科、研究生，以及企业工程师、自由职业者都在公布的参赛范围内。 · 作用范围：regional / participation</p>
+<p class="unknown-note">Claim：<code>g1510-cacc-students</code></p>
+<p><a href="https://www.ccf.org.cn/Media_list/cacc/2026-09-28/935857.shtml" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF） · 打开官方来源 ↗</a></p>
+<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
+</div>
+<div class="g159-source-claim" data-active-for-decision="true" data-claim-id="g1510-cacc-languages">
+<p><strong>赛道要求：</strong>编程语言有4种可选：C、C++、Java和Python。</p>
+<p>编程语言有4种可选：C、C++、Java和Python。 · 作用范围：regional / participation</p>
+<p class="unknown-note">Claim：<code>g1510-cacc-languages</code></p>
+<p><a href="https://www.ccf.org.cn/Media_list/cacc/2026-09-28/935857.shtml" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF） · 打开官方来源 ↗</a></p>
+<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
+</div>
+<div class="g159-source-claim" data-active-for-decision="false" data-claim-id="g1510-cacc-free-registration">
+<p><strong>赛道要求：</strong>第三届CACC大赛免收报名费。</p>
+<p>第三届CACC大赛免收报名费。 · 作用范围：regional；费用 / participation</p>
+<p class="unknown-callout">历史修订：本条已被 g1511-cacc-free-registration-r1 替代，保留历史事实记录供追溯，不用于当前决策。</p> <p class="unknown-note">Claim：<code>g1510-cacc-free-registration</code></p>
+<p><a href="https://cacc.ccf.org.cn/#/tzgg/%E9%80%9A%E7%9F%A5%E5%85%AC%E5%91%8A/111048b61433efeb5619fda5e26ac008" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF）CACC组委会 · 打开官方来源 ↗</a></p>
+<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
+</div>
+<div class="g159-source-claim" data-active-for-decision="true" data-claim-id="g1510-cacc-withdrawal-rule">
+<p><strong>赛道要求：</strong>不能到场的选手应在2026年12月1日之前申请退出。没有按时申请且未到场会记为缺赛；组委会将告知其所在单位，并禁止其在随后2年参加CACC相关活动。</p>
+<p>不能到场的选手应在2026年12月1日之前申请退出。没有按时申请且未到场会记为缺赛；组委会将告知其所在单位，并禁止其在随后2年参加CACC相关活动。 · 作用范围：regional；退赛与缺赛 / participation</p>
+<p class="unknown-note">Claim：<code>g1510-cacc-withdrawal-rule</code></p>
+<p><a href="https://cacc.ccf.org.cn/#/tzgg/%E9%80%9A%E7%9F%A5%E5%85%AC%E5%91%8A/111048b61433efeb5619fda5e26ac008" rel="noopener noreferrer" target="_blank">中国计算机学会（CCF）CACC组委会 · 打开官方来源 ↗</a></p>
+<p class="unknown-note">公开版保留事实摘要、来源链接和证据指纹；原文捕获仅用于本地核验。请阅读官方来源确认当前要求。</p>
+</div>
+</details>
+</article>
 <article class="g159-evidence-card" data-competition-id="software-testing-11-2026" data-temporal-id="software-testing-11-2026" data-testid="g159-participation-record">
 <div class="home-opportunity-labels"><span>ADMITTED_PUBLIC_ONLY</span><span data-temporal-summary="">时间状态需核对</span></div>
 <p>来源路径状态：VERIFIED_PUBLIC_ROUTE；时间请按设备日期和最新公告核对。</p>
@@ -1193,7 +1195,7 @@
 </main>
 <footer class="site-footer discovery-footer">
 <span>赛事雷达 · 大学生竞赛工作台</span>
-<p>资料核对至 2026-11-10。<a href="/competition-radar-site/system/index.html">查看来源与核验范围</a></p>
+<p>目录更新于 2026-12-20 · 正式资料核对至 2026-11-10。<a href="/competition-radar-site/system/index.html">查看来源与核验范围</a></p>
 <details class="site-data-details"><summary>数据与隐私</summary>
 <p>公开赛规、补充研究与未核实的线索分别标注。个人输入只在当前页面临时计算，不保存、不上传。</p><p>报名时间按设备时间与已公布资料计算，不能据此确认官方平台正在受理。<a href="/competition-radar-site/changes/index.html">查看资料变更</a></p>
 </details>
