@@ -8,14 +8,14 @@ import sys
 
 root = Path(__file__).resolve().parent.parent / 'site'
 manifest_path = root / 'public-manifest.json'
-expected_manifest = '0f364dcaeed3bf497ebd8769f268a756b6d140cc6849f263b3191d99367146ac'
+expected_manifest = '686746fc5360df061cb0453433ab41baa3b4774fa2f3d0163c9ac472e8c5254f'
 expected_temporal_gate = '79e691b55cb802e8e44a67f98fbdaf3ea043f85cc25f4d0168147e0ce8617bd1'
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 if digest(manifest_path) != expected_manifest:
     raise SystemExit('Manifest differs from reviewed candidate')
 manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
-if manifest['base_path'] != '/competition-radar-site/' or manifest['release_id'] != 'g1514-03ebf2e16ffe22b600196aae':
+if manifest['base_path'] != '/competition-radar-site/' or manifest['release_id'] != 'g1514-6f3041361d3f30e9ae389c80':
     raise SystemExit('Release identity or path mismatch')
 paths = list(root.rglob('*'))
 if any(p.is_symlink() for p in paths):
